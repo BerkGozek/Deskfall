@@ -1,45 +1,86 @@
-# Deskfall (macOS)
+<div align="center">
+  <img src="docs/icon.png" width="128" alt="Deskfall icon">
+  <h1>Deskfall</h1>
+  <p><strong>Falling blocks, anywhere on your screen.</strong></p>
+  <p>
+    <img alt="macOS: 14+" src="https://img.shields.io/badge/macOS-14%2B-black">
+    <img alt="Swift: AppKit" src="https://img.shields.io/badge/Swift-AppKit-F05138">
+    <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-2ea44f">
+  </p>
+</div>
 
-A falling-block puzzle game played directly on your desktop. You drag out a section of your wallpaper, and that section becomes the board.
+![Muted, see-through blocks stacked in a board drawn over a desktop wallpaper](docs/screenshot.png)
 
-It isn't called Tetris because that name is a trademark. That doesn't matter for a personal app, but it would for a public release.
+Drag out a section of your screen, and it becomes the board. Deskfall floats over your windows or sits on your wallpaper, and stays quiet enough to blend into either.
 
-## Run it
+![The same board over a document window](docs/over-windows.png)
 
-```sh
-xcodegen generate
-xcodebuild -scheme Deskfall -configuration Release -derivedDataPath build/dd build
-open build/dd/Build/Products/Release/Deskfall.app
-```
+## Features
 
-Or open `Deskfall.xcodeproj` in Xcode and press ⌘R. It's signed to run locally, so it needs no developer account. Requires macOS 14 or later.
+- **Play anywhere.** Pick the spot and size yourself, and move it whenever you like.
+- **Modern rules.** Wall kicks, hold, a landing preview, the next three pieces, and fair dealing: every seven pieces include one of each.
+- **Bonuses** for combos and back-to-back four-line clears.
+- **Floats over your windows.** Play on top of a document, a browser or the bare desktop. Nothing gets hidden, and you can still read what's underneath.
+- **Discreet.** Muted, see-through blocks with cut corners, on a faint board.
+- **No permissions needed.** The window is simply see-through, so nothing on your screen is recorded.
+- **Pauses itself** when you switch to another app.
 
 ## Controls
 
 | Key | Action |
 |---|---|
-| ← → | Move (hold to repeat) |
-| ↓ | Fall faster while held |
-| Space | Slam to the bottom |
-| ↑ or X / Z | Rotate right / left |
-| C or Shift | Hold |
-| P or Esc | Pause |
-| R | New game (when paused or over) |
-| ⌘E | Choose a different play area |
+| <kbd>←</kbd> <kbd>→</kbd> | Move (hold to repeat) |
+| <kbd>↑</kbd> or <kbd>X</kbd> | Rotate right |
+| <kbd>Z</kbd> | Rotate left |
+| <kbd>↓</kbd> | Fall faster while held |
+| <kbd>Space</kbd> | Slam to the bottom, start or resume |
+| <kbd>C</kbd> or <kbd>Shift</kbd> | Hold |
+| <kbd>Esc</kbd> or <kbd>P</kbd> | Pause |
+| <kbd>R</kbd> | New game, when paused or over |
+| <kbd>⌘T</kbd> | Keep on top of windows, on or off |
+| <kbd>⌘E</kbd> | Choose a different play area |
 
-While paused, click the board to resume or drag it to move it. **View** sets how much the wallpaper is darkened.
+While paused, click the board to resume, or drag it to move it.
+
+## Good to know
+
+- **Coming back to a paused game:** click its Dock icon, then press <kbd>Space</kbd>.
+- **Putting it away:** <kbd>⌘H</kbd> hides the game completely.
+- **Clicks on the board** don't reach the window underneath, so drag it aside if it's in the way. Everywhere else works as normal.
+- **Playing on the desktop instead:** turn off **View › Keep on Top of Windows**. The game then sits just above your wallpaper, and the apps covering the board hide while you play. They come back when you switch away or quit.
+- **More contrast:** **View › Background Shade** darkens what's behind the game.
+
+## Install
+
+You need macOS 14 or later, Xcode, and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`). No Apple developer account is needed, because the app is signed to run locally.
+
+```sh
+git clone https://github.com/BerkGozek/Deskfall.git
+cd Deskfall
+xcodegen generate
+xcodebuild -scheme Deskfall -configuration Release -derivedDataPath build/dd build
+open build/dd/Build/Products/Release/Deskfall.app
+```
+
+Or open `Deskfall.xcodeproj` in Xcode and press <kbd>⌘R</kbd>.
 
 ## How it works
 
-- **The wallpaper is the real one.** `GameWindow` is a transparent window placed one level above the desktop icons, under all normal windows. Nothing is captured, so there's no Screen Recording permission, and dynamic wallpapers keep moving behind the board. The trade-off is that desktop icons inside the area show through too.
-- **Opening the game hides nothing.** When you start playing, `DesktopRevealer` hides only the apps with a window over the board, and unhides those when you switch away or quit. macOS hides whole apps, not single windows. If a window covers the board when you open the game, press Space to start and uncover it. Turn this off with View › Hide Apps Covering the Board.
-- **Switching apps pauses the game.** Clicking the bare wallpaper counts, since that activates Finder.
-- **Rules** are in `Engine.swift`, with no UI code: standard rotation with wall kicks, 7-bag dealing, ghost piece, hold, a half-second lock delay with a limit on stalling, and back-to-back and combo bonuses. T-spins work but earn no bonus.
+| File | Role |
+|---|---|
+| `Engine.swift` | The rules, with no UI code |
+| `BoardPlacement.swift` | Fits the board and side panel on the screen |
+| `AreaPicker.swift` | Dragging out the play area |
+| `GameView.swift` | Game loop, keyboard and drawing |
+| `GameWindow.swift` | The transparent window, floating or on the desktop |
+| `DesktopRevealer.swift` | Hides the apps in the way and brings back only those |
 
-`DeskfallTests` covers the rules and the board placement. It compiles those files directly and never launches the app:
+A landed piece locks after half a second. Moving it buys more time, up to a limit. Four-line clears in a row and combos earn bonuses; T-spins work but earn none.
+
+## Tests
 
 ```sh
 xcodebuild -scheme Deskfall -destination 'platform=macOS' test
 ```
 
-The icon is drawn by `tools/make-icon.swift`.
+The tests cover the rules and the board placement. They never open the game itself.

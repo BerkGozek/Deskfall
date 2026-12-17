@@ -19,6 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         view.onMove = { [weak self] origin in self?.moveBoard(to: origin) }
         view.onPlay = { [weak self] in self?.uncoverBoard() }
         window = GameWindow(contentView: view)
+        window.onTop = Settings.onTop
         window.makeFirstResponder(view)
 
         if saved == nil {
@@ -28,11 +29,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         }
     }
 
-    // Opening the game hides nothing. Starting to play hides whatever covers the
+    // Floating on top, the game never hides anything. On the desktop, starting to play hides whatever covers the
     // board, and switching away pauses and gives you those windows back.
 
     private func uncoverBoard() {
-        if Settings.hideOtherApps { revealer.reveal(view.placement.window) }
+        if !Settings.onTop, Settings.hideOtherApps { revealer.reveal(view.placement.window) }
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
@@ -106,6 +107,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         view.needsDisplay = true
     }
 
+    @objc func toggleOnTop(_ sender: Any?) {
+        Settings.onTop.toggle()
+        window.onTop = Settings.onTop
+        if Settings.onTop {
+            revealer.restore()
+        } else if view.phase == .playing {
+            uncoverBoard()
+        }
+        window.makeKeyAndOrderFront(nil)
+    }
+
     @objc func toggleHideOtherApps(_ sender: Any?) {
         Settings.hideOtherApps.toggle()
         if !Settings.hideOtherApps {
@@ -124,8 +136,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             return picker == nil
         case #selector(setShade):
             item.state = Int((Settings.shade * 100).rounded()) == item.tag ? .on : .off
+        case #selector(toggleOnTop):
+            item.state = Settings.onTop ? .on : .off
         case #selector(toggleHideOtherApps):
             item.state = Settings.hideOtherApps ? .on : .off
+            return !Settings.onTop
         default: break
         }
         return true
@@ -159,10 +174,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             item("Choose Play Area…", #selector(chooseArea), "e"),
         ])
         menu("View", [
-            .sectionHeader(title: "Wallpaper Shade"),
+            item("Keep on Top of Windows", #selector(toggleOnTop), "t"),
+            .separator(),
+            .sectionHeader(title: "Background Shade"),
             item("None", #selector(setShade), tag: 0),
-            item("Light", #selector(setShade), tag: 30),
-            item("Dark", #selector(setShade), tag: 60),
+            item("Light", #selector(setShade), tag: 15),
+            item("Dark", #selector(setShade), tag: 45),
             .separator(),
             item("Hide Apps Covering the Board", #selector(toggleHideOtherApps)),
         ])

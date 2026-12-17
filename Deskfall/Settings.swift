@@ -4,7 +4,7 @@ enum Settings {
     private static let store = UserDefaults.standard
 
     static func registerDefaults() {
-        store.register(defaults: ["shade": 0.3, "hideOtherApps": true])
+        store.register(defaults: ["shade": 0.15, "hideOtherApps": true, "onTop": true])
     }
 
     /// How much the wallpaper is darkened inside the play area, 0 to 1.
@@ -13,6 +13,13 @@ enum Settings {
         set { store.set(newValue, forKey: "shade") }
     }
 
+    /// Float above other windows, or sit on the desktop underneath them.
+    static var onTop: Bool {
+        get { store.bool(forKey: "onTop") }
+        set { store.set(newValue, forKey: "onTop") }
+    }
+
+    /// Only matters on the desktop: nothing can cover a floating game.
     static var hideOtherApps: Bool {
         get { store.bool(forKey: "hideOtherApps") }
         set { store.set(newValue, forKey: "hideOtherApps") }

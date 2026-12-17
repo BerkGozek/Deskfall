@@ -229,18 +229,25 @@ final class GameView: NSView {
         placement.board.offsetBy(dx: -placement.window.minX, dy: -placement.window.minY)
     }
 
+    // Dark and muted: easy to tell apart up close, quiet from a distance.
     private static let colors: [Piece: NSColor] = [
-        .i: NSColor(srgbRed: 0.25, green: 0.85, blue: 0.95, alpha: 1),
-        .o: NSColor(srgbRed: 1.00, green: 0.83, blue: 0.25, alpha: 1),
-        .t: NSColor(srgbRed: 0.73, green: 0.42, blue: 0.98, alpha: 1),
-        .s: NSColor(srgbRed: 0.35, green: 0.86, blue: 0.43, alpha: 1),
-        .z: NSColor(srgbRed: 0.98, green: 0.34, blue: 0.38, alpha: 1),
-        .j: NSColor(srgbRed: 0.32, green: 0.52, blue: 1.00, alpha: 1),
-        .l: NSColor(srgbRed: 1.00, green: 0.60, blue: 0.22, alpha: 1),
+        .i: NSColor(srgbRed: 0.23, green: 0.48, blue: 0.53, alpha: 1),
+        .o: NSColor(srgbRed: 0.58, green: 0.50, blue: 0.23, alpha: 1),
+        .t: NSColor(srgbRed: 0.40, green: 0.31, blue: 0.54, alpha: 1),
+        .s: NSColor(srgbRed: 0.27, green: 0.48, blue: 0.31, alpha: 1),
+        .z: NSColor(srgbRed: 0.54, green: 0.27, blue: 0.27, alpha: 1),
+        .j: NSColor(srgbRed: 0.24, green: 0.32, blue: 0.53, alpha: 1),
+        .l: NSColor(srgbRed: 0.59, green: 0.38, blue: 0.23, alpha: 1),
     ]
 
     override func draw(_ dirtyRect: NSRect) {
+        guard let context = NSGraphicsContext.current?.cgContext else { return }
         let b = boardRect
+        // The board is faint enough to blend in. The side panel is more solid,
+        // because its text has to be readable over other text.
+        context.saveGState()
+        context.setAlpha(0.6)
+        context.beginTransparencyLayer(auxiliaryInfo: nil)
         drawWell(b)
 
         for y in 0..<Engine.visibleRows {
@@ -257,12 +264,14 @@ final class GameView: NSView {
             }
         }
         if flash > 0 {
-            NSColor.white.withAlphaComponent(0.85 * flash).setFill()
+            NSColor.white.withAlphaComponent(0.3 * flash).setFill()
             for y in flashRows where y < Engine.visibleRows {
                 CGRect(x: b.minX, y: CGFloat(y) * cell, width: b.width, height: cell)
                     .fill(using: .sourceOver)
             }
         }
+        context.endTransparencyLayer()
+        context.restoreGState()
         drawPanel()
         drawMessage(in: b)
     }
@@ -289,39 +298,50 @@ final class GameView: NSView {
             grid.line(to: CGPoint(x: b.maxX, y: CGFloat(y) * cell))
         }
         grid.lineWidth = 0.5
-        NSColor.white.withAlphaComponent(0.14).setStroke()
+        NSColor.white.withAlphaComponent(0.07).setStroke()
         grid.stroke()
 
         // Dark line inside a light one, so the edge shows on any wallpaper.
-        NSColor.white.withAlphaComponent(0.75).setStroke()
+        NSColor.white.withAlphaComponent(0.3).setStroke()
         let edge = NSBezierPath(rect: b.insetBy(dx: 0.75, dy: 0.75))
-        edge.lineWidth = 1.5
+        edge.lineWidth = 1
         edge.stroke()
         NSColor.black.withAlphaComponent(0.35).setStroke()
         NSBezierPath(rect: b.insetBy(dx: 2, dy: 2)).stroke()
     }
 
-    /// Tinted glass: a little of the wallpaper shows through each block.
+    /// An octagon: a square with its corners cut off.
+    private func cutCorners(_ r: CGRect) -> NSBezierPath {
+        let c = r.width * 0.18
+        let path = NSBezierPath()
+        path.move(to: CGPoint(x: r.minX + c, y: r.minY))
+        path.line(to: CGPoint(x: r.maxX - c, y: r.minY))
+        path.line(to: CGPoint(x: r.maxX, y: r.minY + c))
+        path.line(to: CGPoint(x: r.maxX, y: r.maxY - c))
+        path.line(to: CGPoint(x: r.maxX - c, y: r.maxY))
+        path.line(to: CGPoint(x: r.minX + c, y: r.maxY))
+        path.line(to: CGPoint(x: r.minX, y: r.maxY - c))
+        path.line(to: CGPoint(x: r.minX, y: r.minY + c))
+        path.close()
+        return path
+    }
+
+    /// Flat, with a thin light edge to separate neighbours.
     private func drawBlock(_ piece: Piece, in rect: CGRect) {
-        let color = Self.colors[piece]!
-        let r = rect.insetBy(dx: rect.width * 0.04, dy: rect.width * 0.04)
-        let path = NSBezierPath(
-            roundedRect: r, xRadius: rect.width * 0.16, yRadius: rect.width * 0.16)
-        let top = color.blended(withFraction: 0.35, of: .white)!.withAlphaComponent(0.9)
-        NSGradient(starting: color.withAlphaComponent(0.78), ending: top)!.draw(in: path, angle: 90)
-        path.lineWidth = max(1, rect.width * 0.05)
-        NSColor.white.withAlphaComponent(0.55).setStroke()
+        let path = cutCorners(rect.insetBy(dx: 1, dy: 1))
+        Self.colors[piece]!.setFill()
+        path.fill()
+        path.lineWidth = 1
+        NSColor.white.withAlphaComponent(0.4).setStroke()
         path.stroke()
     }
 
     private func drawGhost(_ piece: Piece, in rect: CGRect) {
-        let path = NSBezierPath(
-            roundedRect: rect.insetBy(dx: rect.width * 0.08, dy: rect.width * 0.08),
-            xRadius: rect.width * 0.14, yRadius: rect.width * 0.14)
-        Self.colors[piece]!.withAlphaComponent(0.18).setFill()
+        let path = cutCorners(rect.insetBy(dx: 2, dy: 2))
+        NSColor.black.withAlphaComponent(0.2).setFill()
         path.fill()
-        path.lineWidth = max(1, rect.width * 0.06)
-        Self.colors[piece]!.withAlphaComponent(0.9).setStroke()
+        path.lineWidth = 1
+        NSColor.white.withAlphaComponent(0.6).setStroke()
         path.stroke()
     }
 
@@ -337,7 +357,7 @@ final class GameView: NSView {
         drawBox(next, label: "NEXT")
         for (i, piece) in engine.queue.prefix(Engine.previewCount).enumerated() {
             let y = next.maxY - cell * (2.5 + CGFloat(i) * 2.6)
-            drawIcon(piece, centre: CGPoint(x: next.midX, y: y), alpha: 1)
+            drawIcon(piece, centre: CGPoint(x: next.midX, y: y), alpha: 0.8)
         }
 
         let hold = box(top: 9.6, height: 3.8)
@@ -345,7 +365,7 @@ final class GameView: NSView {
         if let piece = engine.held {
             drawIcon(
                 piece, centre: CGPoint(x: hold.midX, y: hold.maxY - cell * 2.3),
-                alpha: engine.canHold ? 1 : 0.4)
+                alpha: engine.canHold ? 0.8 : 0.35)
         }
 
         let stats = box(top: 13.8, height: 6.2)
@@ -357,13 +377,13 @@ final class GameView: NSView {
         for (i, row) in rows.enumerated() {
             let y = stats.maxY - cell * (1.45 * CGFloat(i) + 0.4)
             text(row.0, size: 0.42, alpha: 0.75, x: stats.minX + cell * 0.35, top: y)
-            text("\(row.1)", size: 0.68, weight: .bold, x: stats.minX + cell * 0.35, top: y - cell * 0.45)
+            text("\(row.1)", size: 0.6, weight: .semibold, x: stats.minX + cell * 0.35, top: y - cell * 0.45)
         }
     }
 
     private func drawBox(_ rect: CGRect, label: String?) {
-        // At least this dark, so the text reads on a bright wallpaper.
-        NSColor.black.withAlphaComponent(max(Settings.shade, 0.35)).setFill()
+        // Mid grey: solid enough to read over text, softer than black on a white page.
+        NSColor(white: 0.38, alpha: 0.78).setFill()
         NSBezierPath(roundedRect: rect, xRadius: cell * 0.3, yRadius: cell * 0.3).fill()
         if let label {
             text(label, size: 0.45, alpha: 0.75, x: rect.minX + cell * 0.35, top: rect.maxY - cell * 0.35)
@@ -400,7 +420,7 @@ final class GameView: NSView {
         let band = CGRect(x: b.minX, y: b.midY - cell * 2, width: b.width, height: cell * 4)
         NSColor.black.withAlphaComponent(0.65).setFill()
         band.fill(using: .sourceOver)
-        text(title, size: 1.2, weight: .bold, centre: band.midX, top: band.maxY - cell * 0.5)
+        text(title, size: 0.9, weight: .semibold, centre: band.midX, top: band.maxY - cell * 0.5)
         text(hint, size: 0.5, centre: band.midX, top: band.maxY - cell * 2.05)
         text("Drag to move the board", size: 0.45, alpha: 0.7, centre: band.midX, top: band.maxY - cell * 2.85)
     }
