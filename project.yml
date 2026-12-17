@@ -1,0 +1,52 @@
+name: Deskfall
+options:
+  bundleIdPrefix: com.berkgozek
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Signed to run locally: no developer account needed
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+targets:
+  Deskfall:
+    type: application
+    platform: macOS
+    sources: [Deskfall]
+    info:
+      path: Deskfall/Info.plist
+      properties:
+        CFBundleDisplayName: Deskfall
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.puzzle-games
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSPrincipalClass: NSApplication
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.berkgozek.Deskfall
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  # No host app: the pure-logic files are compiled straight into the test
+  # bundle, so running tests never opens the game or hides your windows.
+  DeskfallTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - DeskfallTests
+      - Deskfall/Engine.swift
+      - Deskfall/BoardPlacement.swift
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.berkgozek.DeskfallTests
+schemes:
+  Deskfall:
+    build:
+      targets:
+        Deskfall: all
+        DeskfallTests: [test]
+    test:
+      targets: [DeskfallTests]

@@ -1,0 +1,425 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2E0091E0F8F2D53A0835046E /* BoardPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8F42DB849776498D8F3A9F2 /* BoardPlacement.swift */; };
+		2F4EE4466B5871475797D4C1 /* DesktopRevealer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38D374FD430FFCB3D4291C11 /* DesktopRevealer.swift */; };
+		342D5219A343A3949908F060 /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1BABC0DE1117C1B840C18CC /* Engine.swift */; };
+		44FF1156986A3793643A240B /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E0DD8466D4E722FF8BE110B /* main.swift */; };
+		4964AF4F004B5350AEC6D0B5 /* AreaPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0812B426F5FAF3A480FACEA6 /* AreaPicker.swift */; };
+		4A5F4B8B4390AC06BFDECDFA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3B0FC63CAA12DDB57E26612A /* Assets.xcassets */; };
+		84D26543DA9674091A2C216B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE1D5B13F936B41C120EB856 /* AppDelegate.swift */; };
+		8D60DE4B949C5C4A057FB03F /* EngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC5381C7555977BE44AEB55D /* EngineTests.swift */; };
+		9DD1954F2CF80959501D8A01 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C683B50685A0B77CBF01E1CE /* GameView.swift */; };
+		A06BDA8F27466EA5720E1B92 /* GameWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17BD10FCDAFDFD67BB0B3B89 /* GameWindow.swift */; };
+		BDE66E6B58A90EF79E3F5D8A /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA5CBF9B27315891908410CE /* Settings.swift */; };
+		E47AF06644474C9F1274F4F5 /* BoardPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8F42DB849776498D8F3A9F2 /* BoardPlacement.swift */; };
+		F1B5EADC4D4D447278617B44 /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1BABC0DE1117C1B840C18CC /* Engine.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0812B426F5FAF3A480FACEA6 /* AreaPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AreaPicker.swift; sourceTree = "<group>"; };
+		0E0DD8466D4E722FF8BE110B /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		10DF22A45AFBE5019E9A0718 /* DeskfallTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DeskfallTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		17BD10FCDAFDFD67BB0B3B89 /* GameWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameWindow.swift; sourceTree = "<group>"; };
+		38D374FD430FFCB3D4291C11 /* DesktopRevealer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopRevealer.swift; sourceTree = "<group>"; };
+		3B0FC63CAA12DDB57E26612A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		480ED4A454BD4833AC0B8B50 /* Deskfall.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Deskfall.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1BABC0DE1117C1B840C18CC /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine.swift; sourceTree = "<group>"; };
+		AC5381C7555977BE44AEB55D /* EngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineTests.swift; sourceTree = "<group>"; };
+		AE1D5B13F936B41C120EB856 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		C683B50685A0B77CBF01E1CE /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		CA5CBF9B27315891908410CE /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		D56DCA41D3F0FBBF874DD5BA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E8F42DB849776498D8F3A9F2 /* BoardPlacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardPlacement.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		6B2877E41AE687B28AA53B7A /* DeskfallTests */ = {
+			isa = PBXGroup;
+			children = (
+				AC5381C7555977BE44AEB55D /* EngineTests.swift */,
+			);
+			path = DeskfallTests;
+			sourceTree = "<group>";
+		};
+		924ED6209DD8F1060393FB53 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				480ED4A454BD4833AC0B8B50 /* Deskfall.app */,
+				10DF22A45AFBE5019E9A0718 /* DeskfallTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C078FD01796A368C96D2F3E0 = {
+			isa = PBXGroup;
+			children = (
+				E76EEBD8E3D78E193D803342 /* Deskfall */,
+				6B2877E41AE687B28AA53B7A /* DeskfallTests */,
+				924ED6209DD8F1060393FB53 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E76EEBD8E3D78E193D803342 /* Deskfall */ = {
+			isa = PBXGroup;
+			children = (
+				AE1D5B13F936B41C120EB856 /* AppDelegate.swift */,
+				0812B426F5FAF3A480FACEA6 /* AreaPicker.swift */,
+				3B0FC63CAA12DDB57E26612A /* Assets.xcassets */,
+				E8F42DB849776498D8F3A9F2 /* BoardPlacement.swift */,
+				38D374FD430FFCB3D4291C11 /* DesktopRevealer.swift */,
+				A1BABC0DE1117C1B840C18CC /* Engine.swift */,
+				C683B50685A0B77CBF01E1CE /* GameView.swift */,
+				17BD10FCDAFDFD67BB0B3B89 /* GameWindow.swift */,
+				D56DCA41D3F0FBBF874DD5BA /* Info.plist */,
+				0E0DD8466D4E722FF8BE110B /* main.swift */,
+				CA5CBF9B27315891908410CE /* Settings.swift */,
+			);
+			path = Deskfall;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		80632942FB9B8F3453BF53E3 /* Deskfall */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8A18AFA36C9DF0C20E9E5CF8 /* Build configuration list for PBXNativeTarget "Deskfall" */;
+			buildPhases = (
+				3C97CBC8C3C50DDD6B0078E1 /* Sources */,
+				9CE700A68499584D967A439E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Deskfall;
+			packageProductDependencies = (
+			);
+			productName = Deskfall;
+			productReference = 480ED4A454BD4833AC0B8B50 /* Deskfall.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8ED72FE77D83289FAB2CDCA7 /* DeskfallTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 593E4C287AA2201CFEF1F7FE /* Build configuration list for PBXNativeTarget "DeskfallTests" */;
+			buildPhases = (
+				27A5FF43E1E45A0FC84C59CE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DeskfallTests;
+			packageProductDependencies = (
+			);
+			productName = DeskfallTests;
+			productReference = 10DF22A45AFBE5019E9A0718 /* DeskfallTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1DECC2295487CE07678C135F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					80632942FB9B8F3453BF53E3 = {
+						ProvisioningStyle = Manual;
+					};
+					8ED72FE77D83289FAB2CDCA7 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 7BC024D2A9D98DCB0DA2F981 /* Build configuration list for PBXProject "Deskfall" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C078FD01796A368C96D2F3E0;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 924ED6209DD8F1060393FB53 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				80632942FB9B8F3453BF53E3 /* Deskfall */,
+				8ED72FE77D83289FAB2CDCA7 /* DeskfallTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9CE700A68499584D967A439E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4A5F4B8B4390AC06BFDECDFA /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		27A5FF43E1E45A0FC84C59CE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2E0091E0F8F2D53A0835046E /* BoardPlacement.swift in Sources */,
+				F1B5EADC4D4D447278617B44 /* Engine.swift in Sources */,
+				8D60DE4B949C5C4A057FB03F /* EngineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3C97CBC8C3C50DDD6B0078E1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				84D26543DA9674091A2C216B /* AppDelegate.swift in Sources */,
+				4964AF4F004B5350AEC6D0B5 /* AreaPicker.swift in Sources */,
+				E47AF06644474C9F1274F4F5 /* BoardPlacement.swift in Sources */,
+				2F4EE4466B5871475797D4C1 /* DesktopRevealer.swift in Sources */,
+				342D5219A343A3949908F060 /* Engine.swift in Sources */,
+				9DD1954F2CF80959501D8A01 /* GameView.swift in Sources */,
+				A06BDA8F27466EA5720E1B92 /* GameWindow.swift in Sources */,
+				BDE66E6B58A90EF79E3F5D8A /* Settings.swift in Sources */,
+				44FF1156986A3793643A240B /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2EED2E5AB4975331836F1F71 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.berkgozek.DeskfallTests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		4E9D14223F7E6F0BA2700825 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Deskfall/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.berkgozek.Deskfall;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		7CF7E78E99AA92F3B249113F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		7FDD868DF7267E5C00981281 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.berkgozek.DeskfallTests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		95CE475F9710AAF40C700D7C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D86AE8EB9EFF4689FACED619 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Deskfall/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.berkgozek.Deskfall;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		593E4C287AA2201CFEF1F7FE /* Build configuration list for PBXNativeTarget "DeskfallTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2EED2E5AB4975331836F1F71 /* Debug */,
+				7FDD868DF7267E5C00981281 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7BC024D2A9D98DCB0DA2F981 /* Build configuration list for PBXProject "Deskfall" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7CF7E78E99AA92F3B249113F /* Debug */,
+				95CE475F9710AAF40C700D7C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8A18AFA36C9DF0C20E9E5CF8 /* Build configuration list for PBXNativeTarget "Deskfall" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4E9D14223F7E6F0BA2700825 /* Debug */,
+				D86AE8EB9EFF4689FACED619 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1DECC2295487CE07678C135F /* Project object */;
+}
